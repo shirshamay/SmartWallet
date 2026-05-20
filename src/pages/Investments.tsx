@@ -32,11 +32,8 @@ const Investments = () => {
           Crypto Investments
         </h2>
         <div className="flex flex-wrap gap-4">
-                {coins.map((coin: CoinData) => (
-                    <CryptoCard
-                        key={coin.id}
-                        coin={coin}
-                    />
+          {coins.map((coin: CoinData) => (
+            <CryptoCard key={coin.id} coin={coin} />
           ))}
         </div>
       </div>
