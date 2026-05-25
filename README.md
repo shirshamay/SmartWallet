@@ -27,14 +27,18 @@ The project is currently under active development.
 - Expense Tracking: Log and categorize daily transactions (Coming soon).
 - Smart Analytics: Visualize your total balance, income, and expenses with a clean dashboard.
 - AI Insights: Get personalized tips for saving and investing based on your data (Planned / In Progress).
-- Live Market Rates: Real-time updates from the stock market (Coming soon).
+- Live Market Rates: Real-time updates from the stock market.
 
-# 🛠️ Tech stack
-- Frontend: React.js + TypeScript (for robust type safety).
-- Styling: Tailwind CSS.
-- State Management: Context API.
-- Navigation: React Routerv7.  
-- Environment: Vite (for fast development).
+# 🛠️ Tech Stack & Architecture Justification
+
+| Technology | Role in Project | Technical Justification |
+| :--- | :--- | :--- |
+| **React (v18)** | Component Architecture | Component-driven UI, fast virtual DOM rendering, and predictable state updates. |
+| **TypeScript** | Static Type Safety | Enforcing strict type definitions (`CoinData`, `Transaction`) to catch compile-time bugs. |
+| **Tailwind CSS** | Styling & Theme | Utility-first design matching the "Zen" aesthetic without inflating the CSS bundle size. |
+| **Context API** | Global State Management | Lightweight, native state dispatching for transactions and financial totals without Redux bloat. |
+| **React Router v7** | Client-Side Routing | Handling seamless dashboard transitions and deep linking natively. |
+| **Vite** | Build Tool & Bundler | Hot Module Replacement (HMR) ensuring an ultra-fast local development cycle. |
 
 ## Challenges 
 - Challenge: Transforming raw date strings into readable month names for the charts.
@@ -56,12 +60,22 @@ and checked if its coming from local storage make it an object so I can add it t
 then I created the sortedTransaction array to sort the transactions in the state to order the dated an example: `const sortedTransactions = [...transactions].sort((a, b) => {
     return new Date(b.date).getTime() - new Date(a.date).getTime();
   });`
-
+- Challenge: Displaying a lightweight 24-hour price trend graph (Sparkline) for crypto cards without bloating the application with heavy third-party charting libraries.
+  Solution: Instead of creating a lot of graphs to be displayed in each card just for a mini-graph, which would negatively impact the bundle size and performance, I built a custom SVG-based Sparkline from scratch. I created a reusable helper function in TypeScript that isolates the last 24 hours of data, normalizes the cryptocurrency price range (mapping min/max prices to a fixed pixel boundary), and translates raw numbers into a single SVG polyline coordinate string (`X,Y`). 
+  Result: A highly performant, zero dependency, and pixel perfect trend line that aligns with the app's clean design philosophy without compromising Lighthouse performance scores.
 
 ## 🗺️ Planned roadmap (soon updates)
-- Full CRUD Functionality: Allowing users to add, edit, and delete transactions.
-- Make sure responsiveness for all devices.
-- Extending system with planning integration of Coin Gecko API for stock tracking.
+### 🔐 Backend & Security (Full-Stack Evolution)
+- **Custom Backend Integration:** Migrate to a full-stack architecture by building a robust server using **Node.js + Express** or **Next.js API Routes**.
+- **User Authentication:** Implement secure User Authentication and Session Management using **JWT (JSON Web Tokens)**, with encrypted password hashing (bcrypt) and protected private routes.
+- **Database Persistence:** Integrate a relational or non relational database (such as **MongoDB** or **PostgreSQL**) to permanently store, update, and manage user financial profiles and custom transaction histories.
+
+### 🤖 Intelligent Features
+- **AI-Powered Financial Insights:** Integrate OpenAI / Gemini API to analyze user spending habits and generate personalized, contextual tips for cutting expenses and maximizing investment potential.
+
+### 🎨 Advanced UX & Micro-Interactions
+- **Premium Animations & Micro-Interactions:** Integrate a performance-optimized implementation of **Framer Motion** (utilizing `LazyMotion` to maintain high Lighthouse scores) for smooth dashboard transitions, interactive hover states, and dynamic component rendering.
+- **Dark Mode Support:** Implement a clean, accessible Dark Mode toggle matching the system's "Zen" design philosophy using Tailwind CSS variables.
 
 ## 📚 What I Learned
 - Building reusable UI components
@@ -71,6 +85,7 @@ then I created the sortedTransaction array to sort the transactions in the state
 - Working with libraries like recharts, lucide-react, React Router v7.
 - JS dates start from 0-11
 - Responsiveness with Tailwind CSS on graphs.
+- calculation of mini charts and SVG NATIVE - better for performance!
 
  # How to run
 1.git clone https://github.com/Shir/smart-wallet.git

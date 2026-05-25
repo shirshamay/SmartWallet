@@ -24,7 +24,7 @@ const Investments = () => {
         }
         fetchData()
     }, [])
-    if (loading) return <div className="p-5 text-amber-700">Loading Prices...</div>;
+    if (loading) return <div className="p-5 text-blue-700">Loading Prices...</div>;
 
     return (
       <div className="p-6">
