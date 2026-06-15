@@ -1,6 +1,6 @@
 import React from "react";
-import type { MiniSparklineProps } from "../types/type";
-import { getLast24H, generateSvgPoints } from "../utilities/calcMiniSparkline";
+import type { MiniSparklineProps } from "../../types/type";
+import { getLast24H, generateSvgPoints } from "../../utilities/calcMiniSparkline";
 
 const MiniSparkline: React.FC<MiniSparklineProps> = ({ coin, isPositive }) => {
   let price24H = getLast24H(coin);

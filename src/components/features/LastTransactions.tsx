@@ -1,5 +1,5 @@
-import type { LastTransactionsProps } from "../types/type";
-import { categoryIcons } from "../utilities/categoryIcons";
+import type { LastTransactionsProps } from "../../types/type";
+import { categoryIcons } from "../../utilities/categoryIcons";
 
 const LastTransactions: React.FC<LastTransactionsProps> = ({ lastTrans }) => {
   return (

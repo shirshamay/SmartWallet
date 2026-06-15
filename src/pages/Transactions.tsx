@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { WalletContext } from "../context/WalletContext";
 import { categoryIcons } from "../utilities/categoryIcons";
 import { CircleX } from "lucide-react";
-import AddTransactionForm from "../components/AddTransactionForm";
+import AddTransactionForm from "../components/features/AddTransactionForm";
 
 const Transactions = () => {
   const context = useContext(WalletContext);

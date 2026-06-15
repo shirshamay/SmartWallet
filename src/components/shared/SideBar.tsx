@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
-import type { SideBarElement } from "../types/type";
+import type { SideBarElement } from "../../types/type";
 import { useState, useEffect } from "react";
 
 let elements: SideBarElement[] = [

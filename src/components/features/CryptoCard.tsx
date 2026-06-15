@@ -1,4 +1,4 @@
-import type { CoinData } from "../types/type";
+import type { CoinData } from "../../types/type";
 import MiniSparkline from "./miniSparkline";
 
 const CryptoCard = ({ coin }: { coin: CoinData }) => {

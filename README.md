@@ -8,20 +8,40 @@ Link for live demo: https://smartwallet-eta.vercel.app/
 ## 📸 Screenshots (Work in Progress)
 The project is currently under active development.
 
-<img width="700" height="400" alt="image" src="./public/WhatsApp Image 2026-04-25 at 17.09.31.jpeg" />
-<img width="700" height="400" alt="image" src="./public/WhatsApp Image 2026-05-06 at 12.57.05 (1).jpeg" />
-<img width="700" height="400" alt="image" src="./public/WhatsApp Image 2026-05-06 at 12.57.05.jpeg" />
+<img width="700" height="400" alt="image" src="./src/public/assets/documantation/Screenshot 2026-06-15 212104.png" />
+<img width="700" height="400" alt="image" src="./src/public/assets/documantation/Screenshot 2026-06-15 212244.png" />
+<img width="700" height="400" alt="image" src="./src/public/assets/documantation/Screenshot 2026-06-15 212326.png" />
 
 
 
 # Planning & design
 <img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/61b5dc6e-8e45-43b4-934b-93f8ef159658" />
 
-# Lighthouse score - before & after
-<img width="700" height="400" alt="image" src="./public/Before Lighthouse.jpeg" />
-<img width="700" height="400" alt="image" src="./public/After lighthouse.jpeg" />
 
+## 📂 Project Structure & Architecture
 
+The codebase follows a strict **Separation of Concerns (SoC)** and modular layout to keep the architecture scalable and clean:
+
+```text
+smart-wallet/
+├── public/                  # Static assets served directly by Vite
+│   ├── assets/              # Global structural images and fonts
+│   ├── icons/               # Custom SVG icons and favicons
+│   └── documentation/       # screenshots for documentation
+├── src/
+│   ├
+│   ├── components/
+│   │   ├── shared/          # Reusable UI elements (navBar,Buttons, Cards, Badges)
+│   │   ├── features/        # Domain-specific components (TransactionTable, MarketWatch)
+│   │  
+│   ├── context/             # Global State Management (WalletContext)
+│   ├
+│   ├── types/               # Strict TypeScript interfaces and type definitions
+│   ├── utils/               # Reusable pure helper functions (Formatters, Calculators)
+│   ├── App.tsx              # Root component coordinating state layout
+│   └── main.tsx             # Application entry point
+├── package.json
+└── vite.config.ts
 
 # 🚀 Key features
 - Expense Tracking: Log and categorize daily transactions (Coming soon).
@@ -87,7 +107,36 @@ then I created the sortedTransaction array to sort the transactions in the state
 - Responsiveness with Tailwind CSS on graphs.
 - calculation of mini charts and SVG NATIVE - better for performance!
 
- # How to run
-1.git clone https://github.com/Shir/smart-wallet.git
-2. npm install
-3. npm run dev
+⚙️ Installation & Available Scripts
+Before running the project, ensure you have Node.js installed on your machine.
+1. Installation
+Clone the repository and install the project dependencies:
+
+Bash
+git clone [https://github.com/Shir/smart-wallet.git](https://github.com/Shir/smart-wallet.git)
+cd smart-wallet
+npm install
+2. Available Scripts
+In the project directory, you can run the following commands:
+
+🚀 Development Server
+Runs the app in development mode with fast Hot Module Replacement (HMR).
+
+Bash
+npm run dev
+
+🧪 Running Tests
+Executes the test suite using Vitest to verify core business logic and context providers:
+
+Bash
+npm run test
+📦 Production Build
+Builds the application for production to the dist folder. It correctly bundles React in production mode and optimizes the build for the best performance.
+
+Bash
+npm run build
+🔍 Linting & Code Quality
+Runs ESLint to check the codebase for code style inconsistencies and static analysis errors:
+
+Bash
+npm run lint

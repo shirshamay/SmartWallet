@@ -1,4 +1,4 @@
-import type { StatCardProps } from "../types/type";
+import type { StatCardProps } from "../../types/type";
 
 const StatCard = ({ variant, trend, title, amount, icon }: StatCardProps) => {
   const isPrimary = variant === "primary";

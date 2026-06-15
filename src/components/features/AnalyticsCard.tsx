@@ -1,4 +1,4 @@
-import type { AnalyticsProps } from "../types/type";
+import type { AnalyticsProps } from "../../types/type";
 import {
   BarChart,
   Bar,
