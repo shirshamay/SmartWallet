@@ -11,7 +11,12 @@ import { WalletContext } from "../context/WalletContext";
 export const Dashboard = () => {
   const context = useContext(WalletContext);
   if (!context) return null;
+
   const { transaction } = context;
+  if (!transaction || transaction.length === 0) {
+    return <div>Loading...</div>; 
+  }
+
   let totalIncomes = calcAllTransactions(transaction, 'income')
   let totalExpenses = calcAllTransactions(transaction, "expense");
   let balance: number = totalIncomes - totalExpenses; // what's left from the income after the expenses 

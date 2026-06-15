@@ -1,6 +1,8 @@
 import { createContext, useEffect, useState } from "react";
 import type { Transaction, walletContextType, walletProviderProps } from "../types/type";
 import { mockTransactions } from "../data/mockTransactions";
+import axios from "axios";
+
 
 export let WalletContext = createContext<walletContextType | undefined>(undefined)
 export let WalletProvider = ({ children }: walletProviderProps) => {
@@ -24,7 +26,18 @@ export let WalletProvider = ({ children }: walletProviderProps) => {
   useEffect(() => {
     localStorage.setItem("transactionNew", JSON.stringify(transactions));
   }, [transactions]);
-
+  // bring the data from the server
+  useEffect(() => {
+    let fetchData = async () => {
+      try {
+        let res = await axios.get('http://localhost:5000/transactions')
+          setTransactions(res.data)
+      } catch (error) {
+        console.error(`there is an ${error}`)
+      }
+    }
+    fetchData()
+  },[])
   return (
     <WalletContext.Provider
       value={{ transaction: sortedTransactions, addTransaction, deleteTransaction }}
